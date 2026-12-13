@@ -162,7 +162,7 @@ void WebServer::listen_internal()
             return true;
         }
 
-        text_parse.set("server", { "127.0.0.1" });
+        text_parse.set("server", { config_.get_server_config().redirect_address });
         text_parse.set("port", { std::to_string(config_.get_server_config().port) });
         text_parse.set("type2", { "1" });
 

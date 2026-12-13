@@ -7,6 +7,7 @@ public:
     struct ServerConfig {
         int port{ 16999 };
         std::string address{ "www.growtopia1.com" };
+        std::string redirect_address{ "127.0.0.1" };
     };
 
     struct ClientConfig {
