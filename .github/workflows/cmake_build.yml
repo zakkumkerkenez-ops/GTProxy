@@ -6,7 +6,7 @@ on:
       buildType:
         description: "Build Type"
         required: false
-        default: "MinSizeRel"
+        default: "Release"
         type: choice
         options:
           - Debug
@@ -54,6 +54,9 @@ jobs:
           mkdir ${{github.workspace}}\output
           copy ${{github.workspace}}\build\src\${{env.BUILD_TYPE}}\*.exe ${{github.workspace}}\output
           copy ${{github.workspace}}\build\conan\build\*.dll ${{github.workspace}}\output
+          Copy-Item "C:\Program Files\OpenSSL\bin\libssl-3-x64.dll" ${{github.workspace}}\output -ErrorAction Stop
+          Copy-Item "C:\Program Files\OpenSSL\bin\libcrypto-3-x64.dll" ${{github.workspace}}\output -ErrorAction Stop
+          Copy-Item -Recurse ${{github.workspace}}\build\src\${{env.BUILD_TYPE}}\resources ${{github.workspace}}\output\resources
 
       - name: Upload artifact
         uses: actions/upload-artifact@v6
