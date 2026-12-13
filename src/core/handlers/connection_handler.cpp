@@ -89,7 +89,7 @@ void ConnectionHandler::setup_on_send_to_server_handler()
             pending_port_ = pkt->port;
 
             const auto modified_pkt = std::make_shared<packet::game::OnSendToServer>(*pkt);
-            modified_pkt->address = "127.0.0.1";
+            modified_pkt->address = config_.get_server_config().redirect_address;
             modified_pkt->port = config_.get_server_config().port;
 
             std::ignore = packet::PacketHelper::write(*modified_pkt, server_);
